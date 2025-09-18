@@ -5,9 +5,12 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.kmpgrpc)
 }
 
 kotlin {
+    applyDefaultHierarchyTemplate()
+
     androidTarget {
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_11)
@@ -74,4 +77,13 @@ android {
 
 dependencies {
     debugImplementation(compose.uiTooling)
+}
+
+kmpGrpc {
+    android()
+    common()
+    native()
+
+    includeWellKnownTypes = true
+    protoSourceFolders.setFrom(rootProject.file("proto"))
 }
